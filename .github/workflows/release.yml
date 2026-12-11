@@ -1,0 +1,37 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check tag matches plugin version
+        shell: pwsh
+        run: |
+          $tag = "$env:GITHUB_REF_NAME" -replace '^v', ''
+          $version = (Get-Content plugin.json -Raw -Encoding UTF8 | ConvertFrom-Json).version
+          if ($tag -ne $version) {
+            throw "Tag '$tag' does not match plugin.json version '$version'."
+          }
+
+      - name: Build release package
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/build.ps1
+
+      - name: Upload GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/*.zip.sha256
+          generate_release_notes: true

@@ -1,0 +1,22 @@
+{
+  "id": "typora-image-tools",
+  "name": "Typora Image Tools",
+  "version": "1.0.0",
+  "description": "Cursor-anchored image viewer and copy-original-image for Typora.",
+  "entry": "image-tools.js",
+  "styles": [
+    "image-tools.css"
+  ],
+  "inject": {
+    "css": {
+      "before": "</head>"
+    },
+    "js": {
+      "after": "appsrc/window/frame.js"
+    }
+  },
+  "compatibility": {
+    "typora": ">=1.0.0"
+  },
+  "license": "MIT"
+}
